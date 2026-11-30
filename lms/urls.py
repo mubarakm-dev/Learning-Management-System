@@ -9,19 +9,26 @@ Function views
     2. Add a URL to urlpatterns:  path('', views.home, name='home')
 Class-based views
     1. Add an import:  from other_app.views import Home
-    2. Add a URL to urlpatterns:  path('', Home.as_view(), name='home')
+    2. Add a URL to urlpatterns:  path('', Home.as_view(), na me='home')
 Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 
 from django.contrib import admin
-from django.urls import path
-from accounts.views import homeView
-from accounts.views import aboutSection
+from django.urls import path, include
+from accounts.views import homeView, aboutSection,  signupView
+
+
+
+
 
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("", homeView, name="home"),
-    path("about/", aboutSection, name="about")
+    path("about/", aboutSection, name="about"),
+    path("accounts/", include("django.contrib.auth.urls")),
+    path("signup/", signupView, name="signup")
 ]
+
+# we use include to add django.contrib.auth.urls to the accounts/ route

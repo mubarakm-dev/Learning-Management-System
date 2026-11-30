@@ -4,7 +4,7 @@
 
     {% block content %}
          
-    <h1 class="text-mi"> Welcome to Django Class, {{userName|default:"Guest"}}</h1>
+    <h1 class="text-mi"> Welcome to Django Class, {{request.user.first_name|default:"Guest"}}</h1>
     <ul>
         {% for course in courses  %}
         <li>{{course}}</li>

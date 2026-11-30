@@ -21,7 +21,7 @@ PROJECT_DIR = BASE_DIR / "lms"
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
-# SECURITY WARNING: keep the secret key used in production secret!
+# SECURITY WARNING: keep the secret key used in production secret! 
 SECRET_KEY = config("SECRET_KEY")
 
 # SECURITY WARNING: don't run with debug turned on in production!
@@ -40,7 +40,9 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "accounts",
-    "courses"
+    "courses",
+    "crispy_forms",
+    "crispy_bootstrap5"
 ]
 
 MIDDLEWARE = [
@@ -139,6 +141,20 @@ MEDIA_ROOT = BASE_DIR / "media"
 
 MAILERS = {
     "default": {
-        "BACKEND": "django.core.mail.backends.console.EmailBackend",
+        "BACKEND": "django.core.mail.backends.smtp.EmailBackend",
+         "OPTIONS": {
+                    "host": "smtp.gmail.com",
+                    "port": 587,            
+                    "username": config("EMAIL_USER"),
+                    "password": config("EMAIL_PASSWORD"),
+                    "use_tls": config("TLS", cast=bool)
+                },
     },
+    
 }
+
+
+LOGIN_REDIRECT_URL="home"
+LOGOUT_REDIRECT_URL="login"
+
+CRISPY_TEMPLATE_PACK = 'bootstrap5'

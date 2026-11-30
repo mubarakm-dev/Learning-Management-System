@@ -7,11 +7,63 @@
     <title>Document</title>
     {% load static %}
     <link rel="stylesheet" href="{% static "css/style.css" %}">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
 </head>
 <body>
 
-    <nav class="navbar sm:navbar-expand bg-1 fg-2">
+
+
+<nav class="navbar navbar-expand-lg bg-body-tertiary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">Navbar</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="{% url "home" %}">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{% url "about" %}">About</a>
+          </li>
+          
+          <li class="nav-item">
+            <a class="nav-link" href="#">Pricing</a>
+          </li>
+
+          {% if request.user.is_authenticated  %}
+      
+          <div class="dropdown nav-item">
+            <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Hi, {{request.user.first_name|default:"Guest"}}
+            </button>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#">profile</a></li>
+              <li><a class="dropdown-item" href="{% url "password_change" %}">Change Password</a></li>
+              <li>
+                <form action="{% url "logout" %}" method="post">
+                  {% csrf_token %}
+                  <button class="dropdown-item" >Logout</button>
+               </form>
+
+              </li>
+            </ul>
+          </div>
+
+          {% else %}
+          <li class="nav-item">
+            <a class="nav-link" href=
+            "{% url "login" %}">Login</a>
+          </li>
+
+          {% endif %}
+        </ul>
+    </div>
+  </div>
+</nav>
+
+    {% comment %} <nav class="navbar sm:navbar-expand bg-1 fg-2">
   <div class="container-fluid">
     <a class="navbar-brand" href="#">Navbar</a>
     <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-label="Toggle navigation">
@@ -30,17 +82,31 @@
           <li class="nav-item">
             <a class="nav-link" href="{% url "about" %}">About</a>
           </li>
+          
           <li class="nav-item">
             <a class="nav-link" href="#">Pricing</a>
           </li>
+
+          {% if request.user.is_authenticated  %}
           <li class="nav-item">
-            <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+            <form action="{% url "logout" %}" method="post">
+              {% csrf_token %}
+              <button class="nav-link" >Logout</button>
+            </form>
           </li>
+
+          {% else %}
+          <li class="nav-item">
+            <a class="nav-link" href=
+            "{% url "login" %}">Login</a>
+          </li>
+
+          {% endif %}
         </ul>
       </div>
     </dialog>
   </div>
-</nav>
+</nav> {% endcomment %}
 
 
 {% block content %}
@@ -50,7 +116,7 @@
     <footer>
       
     </footer>
-
+ <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
 </body>
-<script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
+
 </html>
