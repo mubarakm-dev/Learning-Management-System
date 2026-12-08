@@ -45,7 +45,7 @@ class UserProfile(models.Model):
     def create_user_profile(sender, instance, created, **kwargs):
         if created:
             student = Role.objects.get(id=2)
-            UserProfile.objects.create(user=instance)
+            UserProfile.objects.create(user=instance, role=student)
 
     @receiver(post_save, sender=User)
     def save_user_profile(sender, instance, **kwargs):
